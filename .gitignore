@@ -1,0 +1,32 @@
+# Secrets & env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies & build
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Temporary media & local runtime caches
+uploads/
+tmp/
+data/runtime/
+demo/_build/
+*.log
+*.mp4
+*.webm
+*.mp3
+!public/samples/*.mp4
+!public/samples/*.webm
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

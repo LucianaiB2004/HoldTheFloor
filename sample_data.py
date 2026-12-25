@@ -1,0 +1,198 @@
+"""Realistic multi-speaker seminar / product-sync demo scenario for zero-camera judging.
+
+Demonstrates the exact core gap identified in RNID 2024 ("it doesn't matter") and
+Audire's Silent Specs research:
+1. Two parallel threads (Budget/Room Logistics vs. Beta Launch Timeline)
+2. Changed deadline & room number while the Deaf user glanced away
+3. Direct question addressed to the user ("Alex") with turn-taking pause
+4. Realistic ASL hold-the-floor utterances with confidence tiers
+"""
+
+SAMPLE_SCENARIO = {
+    "id": "sprint-sync-room-change",
+    "title": "Design Review & Release Sync (4 Speakers)",
+    "setting": "Hybrid seminar room — 2 parallel threads, 1 deadline change, 1 direct question",
+    "user_name": "Alex",
+    "watchwords": ["Alex", "deadline", "room", "launch", "accessibility", "captions", "question"],
+    "default_gap_seconds": 75,
+    "turns": [
+        {
+            "id": "t1",
+            "offset_s": 0,
+            "timestamp_label": "00:00",
+            "speaker": "Maya",
+            "role": "Product Lead",
+            "channel": "asr",
+            "thread": "Release Timeline",
+            "text": "Quick update on the beta release: QA finished the sign-in flow this morning, so we are still targeting Thursday.",
+            "signals": {"duration_s": 5.4, "pause_before_s": 0.4, "rate_sps": 4.1, "energy_vs_usual": "normal", "question": False},
+            "tone_hint": "Steady pacing — status update.",
+        },
+        {
+            "id": "t2",
+            "offset_s": 9,
+            "timestamp_label": "00:09",
+            "speaker": "Sam",
+            "role": "Operations",
+            "channel": "asr",
+            "thread": "Room & Budget",
+            "text": "Side note on logistics — the workshop got moved out of Room 204 because the projector is down. We are in Room 312 now.",
+            "signals": {"duration_s": 5.9, "pause_before_s": 0.2, "rate_sps": 4.9, "energy_vs_usual": "slightly higher", "question": False},
+            "tone_hint": "Fast side remark — location changed.",
+        },
+        {
+            "id": "t3",
+            "offset_s": 19,
+            "timestamp_label": "00:19",
+            "speaker": "Priya",
+            "role": "Engineering",
+            "channel": "asr",
+            "thread": "Release Timeline",
+            "text": "Wait, actually, I should flag one thing — the mobile caption buffer dropped frames under slow Wi-Fi, so Friday 2 PM is safer than Thursday.",
+            "signals": {"duration_s": 6.8, "pause_before_s": 1.1, "rate_sps": 4.4, "energy_vs_usual": "elevated", "question": False},
+            "tone_hint": "Brief pause then interruption — deadline proposed to move.",
+        },
+        {
+            "id": "t4",
+            "offset_s": 31,
+            "timestamp_label": "00:31",
+            "speaker": "Maya",
+            "role": "Product Lead",
+            "channel": "asr",
+            "thread": "Release Timeline",
+            "text": "Okay, let's lock Friday 2 PM as the new beta deadline so nobody ships broken captions.",
+            "signals": {"duration_s": 4.2, "pause_before_s": 0.6, "rate_sps": 3.8, "energy_vs_usual": "clear", "question": False},
+            "tone_hint": "Measured pace — decision confirmed.",
+        },
+        {
+            "id": "t5",
+            "offset_s": 40,
+            "timestamp_label": "00:40",
+            "speaker": "Sam",
+            "role": "Operations",
+            "channel": "asr",
+            "thread": "Room & Budget",
+            "text": "Also remember the accessibility budget review is right after lunch at 1:30 PM, still in Room 312.",
+            "signals": {"duration_s": 4.5, "pause_before_s": 0.3, "rate_sps": 4.6, "energy_vs_usual": "normal", "question": False},
+            "tone_hint": "Quick reminder on the logistics thread.",
+        },
+        {
+            "id": "t6",
+            "offset_s": 52,
+            "timestamp_label": "00:52",
+            "speaker": "Maya",
+            "role": "Product Lead",
+            "channel": "asr",
+            "thread": "Release Timeline",
+            "text": "Alex, can you take the accessibility check on the Friday 2 PM build and tell us if the live caption bar stays readable on phones?",
+            "signals": {"duration_s": 6.1, "pause_before_s": 1.3, "end_rise_st": 3.8, "rate_sps": 3.6, "energy_vs_usual": "clear", "question": True},
+            "tone_hint": "Sounds like a direct question — paused after naming you.",
+        },
+        {
+            "id": "t7",
+            "offset_s": 63,
+            "timestamp_label": "01:03",
+            "speaker": "Priya",
+            "role": "Engineering",
+            "channel": "asr",
+            "thread": "Release Timeline",
+            "text": "I can send you the test link in five minutes if you want to check contrast and keyboard focus first.",
+            "signals": {"duration_s": 4.4, "pause_before_s": 0.7, "rate_sps": 4.2, "energy_vs_usual": "normal", "question": False},
+            "tone_hint": "Supportive follow-up directed at you.",
+        },
+    ],
+    "sample_asl_utterances": [
+        {
+            "id": "asl_hold",
+            "label": "Hold the floor + confirm",
+            "text": "Hold on a second — I can test the Friday 2 PM build on mobile, and let's confirm Room 312 for 1:30 PM.",
+            "confidence": 0.94,
+            "model": "iris.5.glance",
+            "segments": [
+                {"id": "demo_seg_1", "start": 0.4, "end": 2.1, "text": "Hold on a second — I can test the Friday 2 PM build on mobile,"},
+                {"id": "demo_seg_2", "start": 2.2, "end": 4.6, "text": "and let's confirm Room 312 for 1:30 PM."},
+            ],
+        },
+        {
+            "id": "asl_clarify",
+            "label": "Ask to repeat slowly (low confidence)",
+            "text": "Sorry, I missed the time for the budget review — please repeat it slowly?",
+            "confidence": 0.56,
+            "model": "iris.5.glance",
+            "segments": [
+                {"id": "demo_seg_3", "start": 0.5, "end": 3.4, "text": "Sorry, I missed the time for the budget review — please repeat it slowly?"},
+            ],
+        },
+        {
+            "id": "asl_agree",
+            "label": "Accept task + send link",
+            "text": "Yes, please send the test link. I will check contrast and captions before Friday morning.",
+            "confidence": 0.89,
+            "model": "iris.5.view",
+            "segments": [
+                {"id": "demo_seg_4", "start": 0.3, "end": 3.9, "text": "Yes, please send the test link. I will check contrast and captions before Friday morning."},
+            ],
+        },
+    ],
+    "quick_phrases": [
+        "Hold on — I'd like to add something.",
+        "I missed the last minute. Could you share the key change?",
+        "Yes, that works for me. Please post the room and time in chat.",
+        "Slow down slightly please — two people were speaking at once.",
+    ],
+}
+
+SIGN_SPEAK_MODELS = [
+    {
+        "id": "iris.5.glimpse",
+        "tier": "SM",
+        "label": "IRIS 5 Glimpse (Fastest interim · 0.86s)",
+        "short_bleurt": 75.1,
+        "long_bleurt": 62.33,
+        "rt_latency_s": 0.86,
+        "continuous_ok": False,
+        "rest_rate": "$0.05/min",
+        "rt_rate": "$0.075/min",
+    },
+    {
+        "id": "iris.5.glance",
+        "tier": "MD",
+        "label": "IRIS 5 Glance (Balanced default · 1.91s)",
+        "short_bleurt": 79.9,
+        "long_bleurt": 67.35,
+        "rt_latency_s": 1.91,
+        "continuous_ok": True,
+        "rest_rate": "$0.125/min",
+        "rt_rate": "$0.25/min",
+    },
+    {
+        "id": "iris.5.view",
+        "tier": "LG",
+        "label": "IRIS 5 View (High accuracy · 2.09s)",
+        "short_bleurt": 80.7,
+        "long_bleurt": 67.72,
+        "rt_latency_s": 2.09,
+        "continuous_ok": True,
+        "rest_rate": "$0.20/min",
+        "rt_rate": "$0.40/min",
+    },
+    {
+        "id": "iris.5.gaze",
+        "tier": "XL",
+        "label": "IRIS 5 Gaze (Best long-form · 3.37s)",
+        "short_bleurt": 80.3,
+        "long_bleurt": 68.36,
+        "rt_latency_s": 3.37,
+        "continuous_ok": True,
+        "rest_rate": "$0.30/min",
+        "rt_rate": "$0.60/min",
+    },
+]
+
+SIGN_SPEAK_AVATARS = [
+    {"id": "default-female", "label": "Default Female Signer"},
+    {"id": "default-male", "label": "Default Male Signer"},
+    {"id": "v2-subject-1", "label": "Subject 1 (v2, replaceable background)"},
+    {"id": "v2-subject-2", "label": "Subject 2 (v2, replaceable background)"},
+    {"id": "v2-subject-3", "label": "Subject 3 (v2, replaceable background)"},
+]

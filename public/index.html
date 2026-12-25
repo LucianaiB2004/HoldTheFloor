@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("htf_color_scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>HoldTheFloor | Real-Time ASL Recovery &amp; Turn-Taking</title>
+  <meta name="description" content="Recover missed conversation context in one glance, confirm your own ASL transcript before sharing, and hold the floor with Sign-Speak IRIS 5.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main workspace</a>
+
+  <!-- Centralized screen-reader live regions (debounced from JS) -->
+  <div id="sr-polite" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="sr-assertive" class="visually-hidden" aria-live="assertive" aria-atomic="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="7" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M8.5 16.5V11a1.5 1.5 0 0 1 3 0v3m0-5a1.5 1.5 0 0 1 3 0v5m0-4a1.5 1.5 0 0 1 3 0v4m0-2a1.5 1.5 0 0 1 3 0v4.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-4.6-3l-1.4-3.1a1.4 1.4 0 0 1 2.4-1.4l1.1 1.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <span class="brand-name">HoldTheFloor</span>
+          <span class="brand-tag">IRIS 5 Companion</span>
+        </div>
+      </div>
+
+      <div class="status-pills" role="status" aria-label="Service status">
+        <span id="pill-api" class="pill pill-muted">Sign-Speak: Demo mode</span>
+        <span id="pill-llm" class="pill pill-muted">Recovery AI: Checking...</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-away" type="button" class="btn btn-ghost" aria-pressed="false">
+          <span class="btn-dot" aria-hidden="true"></span>
+          <span>Looking away</span>
+        </button>
+        <button id="btn-miss" type="button" class="btn btn-primary" aria-keyshortcuts="Space">
+          <span>What did I miss?</span>
+          <kbd class="kbd-chip" aria-hidden="true">Space</kbd>
+        </button>
+        <button id="btn-settings" type="button" class="btn btn-icon" command="show-modal" commandfor="settings-dialog" aria-label="Open settings and API diagnostics">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="scope-strip">
+    <p>
+      <strong>Everyday conversations &amp; meetings:</strong>
+      Built with Deaf autonomy first — nothing you sign is shown or spoken until you confirm it. Not a substitute for certified interpreters in medical or legal settings.
+    </p>
+  </div>
+
+  <main class="workspace">
+    <h1 id="main-heading" class="visually-hidden" tabindex="-1">HoldTheFloor Conversation Recovery and ASL Turn-Taking Workspace</h1>
+
+    <!-- LEFT COLUMN: Recovery Hero + Parallel Conversation Threads -->
+    <div class="col-stage">
+      <!-- Dynamic "For You" Alert Banner -->
+      <section id="for-you-banner" class="alert-banner" hidden aria-label="Message directed at you">
+        <div class="alert-banner-content">
+          <span class="badge badge-alert">For you</span>
+          <p id="for-you-text" class="alert-banner-text"></p>
+        </div>
+        <div class="alert-banner-actions">
+          <button id="btn-banner-recover" type="button" class="btn btn-sm btn-alert">Catch up now</button>
+          <button id="btn-banner-dismiss" type="button" class="btn btn-sm btn-ghost">Dismiss</button>
+        </div>
+      </section>
+
+      <!-- Away timer strip -->
+      <section id="away-banner" class="away-banner" hidden aria-label="Focus break active">
+        <div>
+          <strong>Focus break active:</strong>
+          <span id="away-elapsed">0s</span> missed while you looked away.
+          Press <kbd class="kbd-chip">Space</kbd> when you return.
+        </div>
+        <button id="btn-away-return" type="button" class="btn btn-sm btn-primary">I'm back — catch me up</button>
+      </section>
+
+      <!-- Zone 1: "What Did I Miss?" Recovery Briefing Card -->
+      <section class="panel recovery-panel" aria-labelledby="recovery-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="recovery-heading" class="panel-title">Catch-up briefing</h2>
+            <p class="panel-subtitle">What happened and what you need to know right now — not a wall of captions.</p>
+          </div>
+          <div class="gap-controls">
+            <label for="gap-select" class="visually-hidden">Missed time window</label>
+            <select id="gap-select" class="select-sm">
+              <option value="30">Last 30s</option>
+              <option value="75" selected>Last 75s</option>
+              <option value="180">Last 3 min</option>
+              <option value="600">All turns</option>
+            </select>
+            <span id="recovery-engine-badge" class="pill pill-muted">Ready</span>
+          </div>
+        </div>
+
+        <div id="recovery-empty" class="empty-state">
+          <p>Start the <strong>4-speaker meeting demo</strong> below (or connect live WebRTC audio/ASL), then press <strong>What did I miss?</strong> to recover parallel threads, changed times/rooms, and questions aimed at you.</p>
+          <div class="empty-actions">
+            <button id="btn-hero-demo" type="button" class="btn btn-primary">Load meeting demo &amp; catch up</button>
+          </div>
+        </div>
+
+        <div id="recovery-content" class="recovery-body" hidden>
+          <p id="recovery-headline" class="recovery-headline"></p>
+
+          <div id="recovery-addressed" class="addressed-box" hidden>
+            <span class="badge badge-alert">Addressed to you</span>
+            <div>
+              <strong id="addressed-speaker"></strong>
+              <p id="addressed-summary"></p>
+            </div>
+          </div>
+
+          <div class="recovery-grid">
+            <div class="recovery-block">
+              <h3 class="sub-heading">Parallel threads</h3>
+              <ul id="recovery-threads" class="thread-summary-list"></ul>
+            </div>
+
+            <div class="recovery-block">
+              <h3 class="sub-heading">Exact changes &amp; facts</h3>
+              <ul id="recovery-changes" class="changes-list"></ul>
+              <p id="recovery-tone" class="tone-note"></p>
+            </div>
+          </div>
+
+          <!-- Avatar Recap Box (Real Sign-Speak SLG transparent video or script preview) -->
+          <div class="avatar-recap-box">
+            <div class="avatar-recap-text">
+              <div class="row-between">
+                <h3 class="sub-heading">Plain-English avatar recap</h3>
+                <button id="btn-generate-avatar" type="button" class="btn btn-sm btn-secondary">Generate ASL avatar</button>
+              </div>
+              <p id="avatar-script-text" class="avatar-script"></p>
+              <p id="avatar-status" class="hint-text"></p>
+            </div>
+            <div id="avatar-media-slot" class="avatar-media-slot" hidden>
+              <video id="avatar-video" controls playsinline class="avatar-video" aria-label="Sign-Speak signing avatar recap"></video>
+              <canvas id="avatar-canvas" class="avatar-canvas" hidden aria-label="Transparent real-time signing avatar"></canvas>
+            </div>
+          </div>
+
+          <div class="recovery-block">
+            <h3 class="sub-heading">One-tap reply drafts (always editable before sending)</h3>
+            <div id="suggested-replies" class="chip-row"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Zone 2: Parallel Thread Stream -->
+      <section class="panel stream-panel" aria-labelledby="stream-heading">
+        <div class="panel-header stream-header">
+          <div>
+            <h2 id="stream-heading" class="panel-title">Conversation threads</h2>
+            <p class="panel-subtitle">Grouped by topic with watchword highlights and hedged delivery cues.</p>
+          </div>
+          <div class="replay-toolbar" aria-label="Demo replay controls">
+            <button id="btn-demo-play" type="button" class="btn btn-sm btn-secondary">Play 4-speaker demo</button>
+            <button id="btn-demo-step" type="button" class="btn btn-sm btn-ghost">Next turn</button>
+            <button id="btn-demo-reset" type="button" class="btn btn-sm btn-ghost">Reset</button>
+          </div>
+        </div>
+
+        <div id="thread-filters" class="chip-row filter-row" role="group" aria-label="Filter conversation by thread"></div>
+
+        <ol id="turns-list" class="turns-list" aria-label="Conversation timeline"></ol>
+
+        <form id="manual-turn-form" class="add-turn-form" aria-label="Add spoken caption line for testing">
+          <label for="manual-speaker" class="visually-hidden">Speaker name</label>
+          <input id="manual-speaker" type="text" class="input-sm speaker-input" value="Maya" maxlength="32" autocomplete="off">
+          <label for="manual-thread" class="visually-hidden">Topic thread</label>
+          <input id="manual-thread" type="text" class="input-sm thread-input" value="Release Timeline" maxlength="32" autocomplete="off">
+          <label for="manual-text" class="visually-hidden">Spoken caption text</label>
+          <input id="manual-text" type="text" class="input-sm grow" placeholder="Add spoken line (e.g. Alex, move to Room 405?)">
+          <button type="submit" class="btn btn-sm btn-secondary">Add</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN: Hold the Floor ASL Turn-Taking Dock -->
+    <aside class="col-dock" aria-label="Hold the floor ASL composer">
+      <section class="panel dock-panel" aria-labelledby="dock-heading">
+        <div class="panel-header dock-header">
+          <div>
+            <h2 id="dock-heading" class="panel-title">Hold the floor</h2>
+            <p class="panel-subtitle">Sign, inspect your own draft first, confirm, then share.</p>
+          </div>
+          <span id="dock-state-badge" class="pill pill-accent">Ready</span>
+        </div>
+
+        <!-- Accessible mode switcher -->
+        <div class="mode-tabs" role="tablist" aria-label="Sign input mode">
+          <button id="tab-demo" type="button" role="tab" aria-selected="true" aria-controls="panel-demo" class="tab-btn">Quick / Demo</button>
+          <button id="tab-live" type="button" role="tab" aria-selected="false" aria-controls="panel-live" class="tab-btn">Live WebRTC</button>
+          <button id="tab-upload" type="button" role="tab" aria-selected="false" aria-controls="panel-upload" class="tab-btn">Upload Clip</button>
+        </div>
+
+        <!-- Mode 1: Quick / Demo ASL -->
+        <div id="panel-demo" role="tabpanel" aria-labelledby="tab-demo" class="mode-panel">
+          <p class="hint-text">No camera needed — trigger a realistic IRIS 5 signed draft (or press keys <kbd class="kbd-chip">1</kbd> <kbd class="kbd-chip">2</kbd> <kbd class="kbd-chip">3</kbd>).</p>
+          <div id="sample-asl-buttons" class="stack-sm"></div>
+          <div class="divider-label">Or quick phrases</div>
+          <div id="quick-phrase-buttons" class="chip-row"></div>
+        </div>
+
+        <!-- Mode 2: Live WebRTC IRIS 5 -->
+        <div id="panel-live" role="tabpanel" aria-labelledby="tab-live" class="mode-panel" hidden>
+          <div class="camera-box">
+            <video id="camera-preview" autoplay muted playsinline class="camera-video" aria-label="Your camera preview for ASL recognition"></video>
+            <div class="camera-hud">
+              <span id="sad-badge" class="hud-pill">Gaze detection: Idle</span>
+              <span id="webrtc-model-badge" class="hud-pill">iris.5.glance</span>
+            </div>
+            <div id="camera-placeholder" class="camera-placeholder">
+              <p>Connect to stream camera video over WebRTC to <code>api.sign-speak.com/v1/realtime/calls</code> using short-lived client secrets.</p>
+            </div>
+          </div>
+
+          <div class="live-controls">
+            <button id="btn-rtc-connect" type="button" class="btn btn-primary grow">Start live session</button>
+            <button id="btn-rtc-sign" type="button" class="btn btn-secondary" disabled>Start signing</button>
+            <button id="btn-rtc-hangup" type="button" class="btn btn-ghost" disabled>End</button>
+          </div>
+
+          <div id="continuous-strip" class="continuous-strip" hidden aria-label="Live streaming phrase status">
+            <div class="continuous-legend">
+              <span class="seg-tag seg-final">Final</span>
+              <span class="seg-tag seg-finalizing">Finalizing</span>
+              <span class="seg-tag seg-tentative">Tentative</span>
+            </div>
+            <p id="continuous-text" class="continuous-text"></p>
+          </div>
+          <p id="rtc-status" class="hint-text"></p>
+        </div>
+
+        <!-- Mode 3: Upload Video Clip (REST /files + /sign/translations) -->
+        <div id="panel-upload" role="tabpanel" aria-labelledby="tab-upload" class="mode-panel" hidden>
+          <div class="form-field">
+            <label for="upload-model">IRIS 5 model</label>
+            <select id="upload-model" class="select-full"></select>
+          </div>
+          <div class="form-field">
+            <label for="asl-file-input">Signed video clip (MP4 / WebM / MOV, max 60 MB)</label>
+            <input id="asl-file-input" type="file" accept="video/*">
+          </div>
+          <button id="btn-upload-translate" type="button" class="btn btn-primary full-width">Upload &amp; translate with IRIS 5</button>
+          <progress id="upload-progress" hidden class="progress-bar" aria-label="Translation progress"></progress>
+          <p id="upload-status" class="hint-text"></p>
+          <button id="btn-download-srt" type="button" class="btn btn-sm btn-ghost" hidden>Download SRT captions</button>
+        </div>
+
+        <!-- Mandatory Draft-Review & Autonomy Gate -->
+        <section class="draft-gate" aria-labelledby="draft-heading">
+          <div class="row-between">
+            <h3 id="draft-heading" class="sub-heading">Your draft (confirm before sharing)</h3>
+            <span id="confidence-badge" class="pill pill-muted">No draft yet</span>
+          </div>
+          <p id="confidence-hint" class="hint-text">The machine never speaks for you automatically. Review, edit, or delete at any time.</p>
+
+          <label for="draft-textarea" class="visually-hidden">Edit your message before speaking or showing</label>
+          <textarea id="draft-textarea" rows="3" class="draft-textarea" placeholder="Sign to IRIS 5, pick a sample clip, or type directly..."></textarea>
+
+          <!-- Per-segment feedback loop wired to POST /v1/feedback -->
+          <div id="segments-review" class="segments-review" hidden aria-label="Segment feedback for Sign-Speak"></div>
+
+          <div class="draft-tools">
+            <button id="btn-simplify-draft" type="button" class="btn btn-sm btn-ghost">Simplify text</button>
+            <button id="btn-clear-draft" type="button" class="btn btn-sm btn-ghost">Clear</button>
+          </div>
+
+          <div class="share-actions">
+            <button id="btn-speak-card" type="button" class="btn btn-primary full-width">Speak &amp; show room card</button>
+            <button id="btn-show-card-only" type="button" class="btn btn-secondary full-width">Show big card (silent)</button>
+          </div>
+          <p id="share-status" class="hint-text"></p>
+          <audio id="tts-audio" hidden controls aria-label="Synthesized speech output"></audio>
+        </section>
+
+        <!-- Sent history log -->
+        <section class="history-box" aria-labelledby="history-heading">
+          <h3 id="history-heading" class="sub-heading">Shared turns this session</h3>
+          <ul id="shared-history" class="history-list">
+            <li class="hint-text">Nothing shared yet.</li>
+          </ul>
+        </section>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p>HoldTheFloor — built for <strong>The IRIS 5 Hackathon</strong>. Inspired by Deaf-led accessibility research (RNID 2024: 54% regularly excluded with “it doesn’t matter”).</p>
+    <p class="footer-meta">Keyboard: <kbd class="kbd-chip">Space</kbd> Catch up · <kbd class="kbd-chip">1-3</kbd> Demo ASL drafts · <kbd class="kbd-chip">Esc</kbd> Close card</p>
+  </footer>
+
+  <!-- Full-Screen High-Contrast Room Card (<dialog> native modal) -->
+  <dialog id="room-card-dialog" class="room-card-dialog" closedby="any" aria-labelledby="room-card-heading">
+    <div class="room-card-inner">
+      <div class="row-between">
+        <span class="badge badge-accent">Hold the floor</span>
+        <span id="room-card-audio-label" class="hint-text">Visual display</span>
+      </div>
+      <h1 id="room-card-heading" class="room-card-message"></h1>
+      <p class="room-card-sub">From <span id="room-card-sender">Alex</span> · confirmed before sharing</p>
+      <form method="dialog" class="room-card-actions">
+        <button type="submit" value="close" class="btn btn-primary" autofocus>Close card (Esc)</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Settings, Theme & API Diagnostics Modal (<dialog> native modal) -->
+  <dialog id="settings-dialog" class="settings-dialog" closedby="any" aria-labelledby="settings-heading">
+    <div class="settings-inner">
+      <div class="row-between">
+        <h1 id="settings-heading" class="panel-title">Settings &amp; API Diagnostics</h1>
+        <form method="dialog">
+          <button type="submit" value="close" class="btn btn-sm btn-ghost" aria-label="Close settings">Close</button>
+        </form>
+      </div>
+
+      <fieldset class="settings-group">
+        <legend>Display &amp; Accessibility</legend>
+        <div class="form-field">
+          <label for="theme-select">Color scheme</label>
+          <select id="theme-select" class="select-full">
+            <option value="system">System default</option>
+            <option value="light">Light (Calm Alabaster)</option>
+            <option value="dark">Dark (High-Contrast Slate)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="user-name-input">Your name (for “addressed to you” detection)</label>
+          <input id="user-name-input" type="text" class="input-full" value="Alex">
+        </div>
+        <div class="form-field">
+          <label for="watchwords-input">Watchwords (comma-separated)</label>
+          <input id="watchwords-input" type="text" class="input-full" value="Alex, deadline, room, launch, accessibility, captions, question">
+        </div>
+        <label class="checkbox-row">
+          <input id="haptic-toggle" type="checkbox" checked>
+          <span>Pulse visual alert &amp; vibrate device when mentioned</span>
+        </label>
+      </fieldset>
+
+      <fieldset class="settings-group">
+        <legend>Sign-Speak IRIS 5 Configuration</legend>
+        <div class="form-field">
+          <label for="rt-model-select">Real-time final model</label>
+          <select id="rt-model-select" class="select-full"></select>
+        </div>
+        <div class="form-field">
+          <label for="avatar-select">Signing avatar</label>
+          <select id="avatar-select" class="select-full"></select>
+        </div>
+        <label class="checkbox-row">
+          <input id="continuous-toggle" type="checkbox" checked>
+          <span>Continuous recognition (<code>slr-continuous</code> beta)</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="sad-toggle" type="checkbox" checked>
+          <span>Hands-free gaze detection (<code>sign-activity-detection</code> beta)</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="transparent-toggle" type="checkbox" checked>
+          <span>Transparent avatar background (RGB+Alpha canvas)</span>
+        </label>
+        <div class="form-field">
+          <label for="session-key-input">Optional session Sign-Speak API key (memory only, never saved)</label>
+          <span id="session-key-hint" class="hint-text">Server <code>.env</code> is recommended for secret keys (<code>s8k_sk_...</code>). Judges can leave blank for Demo Replay Mode.</span>
+          <input id="session-key-input" type="password" class="input-full" autocomplete="off" aria-describedby="session-key-hint" placeholder="s8k_sk_... or s8k_pk_...">
+        </div>
+        <button id="btn-check-usage" type="button" class="btn btn-sm btn-secondary">Check live API usage</button>
+        <pre id="usage-output" class="usage-pre" hidden></pre>
+      </fieldset>
+
+      <div id="diag-summary" class="diag-box"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

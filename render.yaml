@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: holdthefloor-iris5
+    runtime: python
+    buildCommand: "true"
+    startCommand: "python server.py"
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: SIGN_SPEAK_API_KEY
+        sync: false
+      - key: SIGN_SPEAK_DEFAULT_MODEL
+        value: iris.5.glance
+      - key: ARK_API_KEY
+        sync: false
+      - key: ARK_BASE_URL
+        value: https://ark.cn-beijing.volces.com/api/plan/v3
+      - key: ARK_MODEL
+        value: doubao-seed-2.1-pro
