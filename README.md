@@ -29,6 +29,7 @@ Existing tools capture **linear captions** — they rarely help Deaf and hard-of
 
 ## Live Demo Video & Deployment
 
+- **Demo video (1m 46s, captioned & narrated with Sign-Speak `/v1/audio/speech`):** https://www.youtube.com/watch?v=pl_3smrUGQQ
 - **Captioned demo video script:** `python demo/make_demo_video.py` (captures 1920×1080 live UI via Playwright, uses Sign-Speak `POST /v1/audio/speech` when credits are active or offline Windows `System.Speech`, outputs MP4 + `demo/HoldTheFloor_demo.srt`).
 - **One-click container / cloud deploy:** Includes `Dockerfile` and `render.yaml` (`HOST=0.0.0.0`, health check `/api/health`).
 
