@@ -1,8 +1,8 @@
 # HoldTheFloor — IRIS 5 Hackathon Submission Pack (Draft)
 
 > **Final submission checklist:** An entry at `https://www.sign-speak.com/hackathon#submit` is **FINAL** once submitted.
-> 1. **Activate `$100` credit first:** Complete the `"Join the Hackathon"` registration dialog on `https://www.sign-speak.com/hackathon` using the **same email** as `client.sign-speak.com` (`lucianaib0318@gmail.com`), then sign out/back in (or email `management@sign-speak.com` if retroactive credit doesn't apply automatically).
-> 2. **Upload demo video:** Upload `demo/HoldTheFloor_demo.mp4` (`2m 42s`, `5.75 MB`, 1080p, burned-in open captions + `demo/HoldTheFloor_demo.srt`) to YouTube (Public or Unlisted) or Vimeo and paste the link into the form. *(Optional upgrade: once credits are active, re-run `python demo/make_demo_video.py` to replace the narration with Sign-Speak `/v1/audio/speech` and include a live `iris.5.glance` + `slg.3.md` clip!)*
+> 1. **Live API verified:** All Sign-Speak v1 endpoints passed end-to-end on our hackathon account — proof saved at `docs/live_api_verification.json` and `demo/iris5_roundtrip.srt`.
+> 2. **Upload demo video:** Upload `demo/HoldTheFloor_demo.mp4` (`1m 46s`, `5.17 MB`, 1080p, **Sign-Speak `/v1/audio/speech` narration**, **real `slg.3.md` signing avatar clip**, burned-in open captions + `demo/HoldTheFloor_demo.srt`) to YouTube (Public or Unlisted) or Vimeo and paste the link into the form.
 > 3. **Public repo link (ready):** `https://github.com/LucianaiB2004/HoldTheFloor`
 > 4. **Optional live URL:** Deploy via `render.yaml` / `Dockerfile` (Render Free Web Service) and add `SIGN_SPEAK_API_KEY` + `ARK_API_KEY` in the platform's secret env settings, available through **January 5, 2027**.
 

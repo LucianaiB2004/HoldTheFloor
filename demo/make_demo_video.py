@@ -43,10 +43,9 @@ SCENES = [
             "Captions capture words — HoldTheFloor recovers meaning and turn-taking",
         ],
         "narration": (
-            "In a fast group meeting or class, live captions scroll away in seconds. "
-            "In RNID's twenty twenty-four survey, fifty-four percent of Deaf and hard-of-hearing people "
-            "said they are regularly told it doesn't matter when they ask what they missed. "
-            "HoldTheFloor is a calm companion built for the IRIS 5 Hackathon to fix both missed context and turn-taking."
+            "In a fast meeting, live captions scroll away in seconds. "
+            "Fifty-four percent of Deaf and hard-of-hearing people report being told it doesn't matter when asking what they missed. "
+            "HoldTheFloor solves both missed context and turn-taking using Sign-Speak IRIS 5."
         ),
     },
     {
@@ -55,10 +54,9 @@ SCENES = [
         "shot": "01_desktop_initial.png",
         "label": "CALM INSTRUMENT UI  ·  ZERO-FRICTION ACCESS",
         "narration": (
-            "Designed as a calm, high-contrast instrument with Atkinson Hyperlegible typography, "
-            "HoldTheFloor keeps your scope clear: it is built for everyday meetings with Deaf autonomy first, "
-            "not as a replacement for certified interpreters in medical or legal settings. "
-            "Judges can test everything immediately in demo mode, or switch to live Sign-Speak API keys."
+            "Designed as a calm, high-contrast instrument with Atkinson Hyperlegible type, "
+            "HoldTheFloor keeps Deaf autonomy first. It supports everyday meetings, not medical or legal interpreting. "
+            "Judges can test immediately in demo mode or connect live API keys."
         ),
     },
     {
@@ -67,11 +65,9 @@ SCENES = [
         "shot": "02_desktop_catchup.png",
         "label": "WHAT DID I MISS?  ·  FOR YOU ALERT + PARALLEL THREADS",
         "narration": (
-            "Here is a four-speaker release sync with two parallel threads. "
-            "When Maya addresses Alex after the room changes from two oh four to three twelve "
-            "and the deadline shifts to Friday at two PM, a pulsing amber For You banner triggers immediately. "
-            "Pressing Space opens a one-glance briefing: headline, direct question, parallel threads, "
-            "exact changed facts preserved verbatim, and a Plain-English script ready for a Sign-Speak signing avatar."
+            "Here is a four-speaker sync with two parallel threads. "
+            "When Maya asks Alex a question after the room changes to 312 and deadline moves to Friday 2 PM, a For You banner pulses. "
+            "Pressing Space returns a one-glance briefing, exact facts, and a Plain-English avatar script."
         ),
     },
     {
@@ -80,10 +76,9 @@ SCENES = [
         "shot": "03_desktop_draft_lowconf.png",
         "label": "DEAF AUTONOMY GATE  ·  CONFIDENCE HEDGING + /V1/FEEDBACK",
         "narration": (
-            "On the right, Hold the Floor enforces human-in-the-loop autonomy: the machine never speaks for you unchecked. "
-            "When IRIS 5 returns a modest confidence score like zero point five six, the badge warns you plainly "
-            "so you can edit your words first. Per-segment Accurate and Fix Error controls post corrections directly "
-            "to Sign-Speak's feedback endpoint so recognition keeps improving from real user fixes."
+            "Hold the Floor never speaks for a signer unchecked. "
+            "When confidence is modest like zero point five six, the badge prompts careful review. "
+            "Per-segment Accurate and Fix Error buttons send corrections straight to Sign-Speak's feedback endpoint."
         ),
     },
     {
@@ -93,40 +88,30 @@ SCENES = [
         "label": "HOLD THE FLOOR  ·  ROOM CARD + /V1/AUDIO/SPEECH",
         "narration": (
             "Only after you approve your draft does HoldTheFloor open a full-screen, high-contrast room card "
-            "and optionally speak your confirmed words through Sign-Speak text-to-speech. "
-            "You can also choose Silent Display anytime, keeping full control over your own voice."
+            "and optionally speak your words with Sign-Speak text-to-speech, or stay silent anytime."
         ),
     },
     {
-        "id": "06_dark_webrtc",
+        "id": "06_live_roundtrip",
+        "type": "roundtrip",
+        "kicker": "REAL LIVE SIGN-SPEAK API V1 ROUND-TRIP  ·  VERIFIED ON OUR ACCOUNT",
+        "title": "Why Human Review Matters Even at 0.96 Confidence",
+        "video_path": "public/samples/recap_avatar.mp4",
+        "narration": (
+            "Here is our live Sign-Speak round-trip playing a real s-l-g 3 avatar clip. "
+            "We generated Room 312 for Friday at 2 PM, then fed it back into IRIS 5 Glance. "
+            "At zero point nine six confidence, it returned the volunteers instead of Room 312 — proving why HoldTheFloor always asks you to confirm and submit a real feedback correction first."
+        ),
+    },
+    {
+        "id": "07_dark_webrtc",
         "type": "shot",
         "shot": "05_desktop_dark_webrtc.png",
         "label": "DARK HIGH-CONTRAST  ·  WEBRTC + SLG + UPLOAD FALLBACK",
         "narration": (
-            "Under the hood, the server proxies the full Sign-Speak API v1 contract without exposing keys to the browser: "
-            "WebRTC streaming with iris dot five glance, view, or gaze, continuous captions, "
-            "gaze-filtered Sign Activity Detection, transparent RGB-plus-alpha avatar compositing, "
-            "and REST video upload with downloadable SRT captions."
-        ),
-    },
-    {
-        "id": "07_architecture",
-        "type": "card",
-        "kicker": "TECHNICAL VERIFICATION  ·  SIGN-SPEAK API V1",
-        "title": "Built for Real Use & Reliable Judging",
-        "subtitle": "Zero-dependency Python proxy  ·  Modern accessible web client",
-        "bullets": [
-            "Verified live: GET /v1/models (iris.5 glimpse/glance/view/gaze active) & GET /v1/avatars (5 signers)",
-            "WebRTC client: POST /v1/realtime/client_secrets + sign-speak-events + alpha avatar canvas",
-            "Quality loop: POST /v1/files (purpose before file) · /sign/translations · /feedback · /usage",
-            "11/11 unit tests passing · Volcengine Ark doubao-seed-2.1-pro recovery + transparent fallback",
-            "Live demo & source: github.com/LucianaiB2004/HoldTheFloor",
-        ],
-        "narration": (
-            "HoldTheFloor runs with zero external installs, eleven passing unit tests, "
-            "and verified Sign-Speak API v1 model and avatar contracts. "
-            "Keys stay strictly server-side, and live Sign-Speak billing activates as soon as the account credits are applied. "
-            "Thank you for watching — hold the floor, and never hear it doesn't matter again."
+            "The server proxies the full v1 API securely: WebRTC with continuous captions, gaze-filtered Sign Activity Detection, "
+            "transparent RGB-plus-alpha avatar compositing, REST clip uploads with SRT export, and eleven passing unit tests. "
+            "Thank you for watching — hold the floor."
         ),
     },
 ]
@@ -142,6 +127,45 @@ def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
         if Path(path).is_file():
             return ImageFont.truetype(path, size)
     return ImageFont.load_default()
+
+
+def render_roundtrip_bg_png(scene: dict, out_path: Path) -> None:
+    """Background layout with a crisp left slot reserved for the real Sign-Speak slg.3.md video."""
+    img = Image.new("RGB", (W, H), "#0e1b1e")
+    draw = ImageDraw.Draw(img)
+    draw.rectangle([0, 0, W, 12], fill="#4ed8ce")
+
+    f_kicker = _load_font(24, bold=True)
+    f_title = _load_font(48, bold=True)
+    f_lbl = _load_font(22, bold=True)
+    f_val = _load_font(29, bold=False)
+
+    draw.text((64, 48), scene["kicker"], fill="#4ed8ce", font=f_kicker)
+    draw.text((64, 88), scene["title"], fill="#f2f6f5", font=f_title)
+
+    # Left video frame placeholder (video overlaid at x=64, y=188, w=760, h=540)
+    draw.rounded_rectangle([58, 182, 830, 734], radius=20, fill="#14262a", outline="#4ed8ce", width=4)
+    draw.text((68, 748), "Live output: POST /v1/sign/generations (slg.3.md · default-female · 4.98s)", fill="#a8c2c7", font=f_lbl)
+
+    # Right live verification evidence card
+    draw.rounded_rectangle([876, 182, W - 64, 734], radius=20, fill="#14262a", outline="#2d4c52", width=3)
+    y = 216
+    rows = [
+        ("1. INPUT SIGNED BY SLG.3.MD", "#4ed8ce", "Hold on a second. Can we confirm Room 312 for Friday at 2 PM? Thank you."),
+        ("2. IRIS 5 GLANCE OUTPUT  (CONF: 0.959 · SRT)", "#fbbf24", "Hold on a second. Can we confirm the volunteers for Friday at 2 PM?"),
+        ("3. CAUGHT & CORRECTED  →  POST /V1/FEEDBACK (201)", "#6ee7b7", "\"Room 312\" replaced \"the volunteers\" — never spoken unchecked!"),
+        ("4. VERIFIED ENDPOINTS  (GET /V1/USAGE · 14.46s)", "#4ed8ce", "client_secrets 201 · generations 202 · files 201 · translations 202 · feedback 201 · speech 200"),
+    ]
+    for label, color, val in rows:
+        draw.text((916, y), label, fill=color, font=f_lbl)
+        y += 32
+        wrapped = textwrap.wrap(val, width=48)
+        for line in wrapped:
+            draw.text((916, y), line, fill="#eef4f5", font=f_val)
+            y += 38
+        y += 18
+
+    img.save(out_path, "PNG")
 
 
 def render_card_png(scene: dict, out_path: Path) -> None:
@@ -372,6 +396,8 @@ def build_video() -> None:
         base_png = WORK_DIR / f"{sid}_base.png"
         if scene["type"] == "card":
             render_card_png(scene, base_png)
+        elif scene["type"] == "roundtrip":
+            render_roundtrip_bg_png(scene, base_png)
         else:
             compose_screenshot_frame(SHOTS_DIR / scene["shot"], scene["label"], base_png)
 
@@ -388,15 +414,31 @@ def build_video() -> None:
             )
             srt_idx += 1
             clip_mp4 = WORK_DIR / f"{sid}_c{ci}.mp4"
-            subprocess.check_call(
-                [
-                    "ffmpeg", "-y", "-loglevel", "error",
-                    "-loop", "1", "-t", f"{c_dur:.3f}", "-i", str(frame_png),
-                    "-vf", "fps=24,format=yuv420p",
-                    "-c:v", "libx264", "-preset", "medium", "-crf", "22",
-                    str(clip_mp4),
-                ]
-            )
+            if scene["type"] == "roundtrip":
+                rt_video = ROOT / scene["video_path"]
+                subprocess.check_call(
+                    [
+                        "ffmpeg", "-y", "-loglevel", "error",
+                        "-loop", "1", "-t", f"{c_dur:.3f}", "-i", str(frame_png),
+                        "-stream_loop", "-1", "-i", str(rt_video),
+                        "-filter_complex",
+                        "[1:v]scale=760:540:force_original_aspect_ratio=decrease,pad=760:540:(ow-iw)/2:(oh-ih)/2:color=#f8f9f7[av];"
+                        "[0:v][av]overlay=64:188:shortest=1,fps=24,format=yuv420p[v]",
+                        "-map", "[v]", "-t", f"{c_dur:.3f}",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "22",
+                        str(clip_mp4),
+                    ]
+                )
+            else:
+                subprocess.check_call(
+                    [
+                        "ffmpeg", "-y", "-loglevel", "error",
+                        "-loop", "1", "-t", f"{c_dur:.3f}", "-i", str(frame_png),
+                        "-vf", "fps=24,format=yuv420p",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "22",
+                        str(clip_mp4),
+                    ]
+                )
             chunk_clips.append(clip_mp4)
             local_t += c_dur
 

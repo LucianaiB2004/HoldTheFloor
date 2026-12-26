@@ -34,10 +34,20 @@ Existing tools capture **linear captions** — they rarely help Deaf and hard-of
 
 ## Sign-Speak API v1 Live Contract Verification
 
-Verified live against `https://api.sign-speak.com/v1`:
-- `GET /v1/models` → `200 OK` (`iris.5.glimpse`, `iris.5.glance`, `iris.5.view`, `iris.5.gaze`, `slg.3.md`, `slg.3.sm`, `slg.3.xs`, `asr.1`, `tts.1` active; `slg.3.lg` preview).
-- `GET /v1/avatars` → `200 OK` (`default-female`, `default-male`, `v2-subject-1`, `v2-subject-2`, `v2-subject-3`).
-- `GET /v1/usage` → `200 OK` (`36000s` rolling 30d quota limit).
+Full redacted proof: [`docs/live_api_verification.json`](docs/live_api_verification.json) · Generated SRT: [`demo/iris5_roundtrip.srt`](demo/iris5_roundtrip.srt)
+
+| Endpoint | Live Result | Verified Evidence |
+| --- | --- | --- |
+| `GET /v1/models` | **200 OK** | `iris.5.glimpse/glance/view/gaze`, `slg.3.md/sm/xs`, `asr.1`, `tts.1` active (`slg.3.lg` preview) |
+| `GET /v1/avatars` | **200 OK** | 5 signers (`default-female`, `default-male`, `v2-subject-1/2/3`) |
+| `POST /v1/realtime/client_secrets` | **201 Created** | `slr-continuous` + `sign-activity-detection` + `asr.1` + transparent `slg` (`ice_servers: 2`) |
+| `POST /v1/sign/generations` (`slg.3.md`) | **202 → completed (9.19s)** | Real ASL clip saved at `public/samples/recap_avatar.mp4` (`4.98s`, optimized `172 KB`) |
+| `POST /v1/files` + `POST /v1/sign/translations` | **202 → completed** | `iris.5.glance` returned 2 timed segments + SRT (`conf: 0.959`) |
+| `POST /v1/feedback` | **201 Created** | Submitted both `good` (seg 1) and `bad` + correction (seg 2: `"the volunteers"` → `"Room 312"`) |
+| `POST /v1/audio/speech` | **200 OK** | Synchronous MP3 (`tts.1`), used for all 7 narration tracks in the demo video |
+| `GET /v1/usage` | **200 OK** | `14.463s` / `36000s` rolling 30d quota billed before video narration |
+
+> **Why Human-in-the-Loop Matters (Real Finding):** In our live round-trip, `slg.3.md` signed *"Hold on a second. Can we confirm Room 312 for Friday at 2 PM? Thank you."* When fed back into `iris.5.glance`, it returned *"Hold on a second. Can we confirm **the volunteers** for Friday at 2 PM?"* at **0.959 confidence**. That real noun slip is exactly why HoldTheFloor **never** speaks unchecked — the signer edits the draft back to `"Room 312"`, submits a correction to `POST /v1/feedback`, and confirms before sharing.
 
 ## Sign-Speak API v1 Surface Used
 

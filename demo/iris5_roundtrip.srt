@@ -1,0 +1,8 @@
+1
+00:00:00,300 --> 00:00:01,067
+Hold on a second.
+
+2
+00:00:01,233 --> 00:00:04,533
+Can we confirm the volunteers for Friday at 2 PM?
+

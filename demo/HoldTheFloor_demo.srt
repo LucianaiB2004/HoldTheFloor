@@ -1,67 +1,71 @@
 1
-00:00:00,000 --> 00:00:04,596
-In a fast group meeting or class, live captions scroll away in seconds.
+00:00:00,000 --> 00:00:03,272
+In a fast meeting, live captions scroll away in seconds.
 
 2
-00:00:04,596 --> 00:00:15,534
-In RNID's twenty twenty-four survey, fifty-four percent of Deaf and hard-of-hearing people said they are regularly told it doesn't matter when they ask what they missed.
+00:00:03,272 --> 00:00:10,224
+Fifty-four percent of Deaf and hard-of-hearing people report being told it doesn't matter when asking what they missed.
 
 3
-00:00:15,534 --> 00:00:22,460
-HoldTheFloor is a calm companion built for the IRIS 5 Hackathon to fix both missed context and turn-taking.
+00:00:10,224 --> 00:00:14,898
+HoldTheFloor solves both missed context and turn-taking using Sign-Speak IRIS 5.
 
 4
-00:00:22,460 --> 00:00:39,681
-Designed as a calm, high-contrast instrument with Atkinson Hyperlegible typography, HoldTheFloor keeps your scope clear: it is built for everyday meetings with Deaf autonomy first, not as a replacement for certified interpreters in medical or legal settings.
+00:00:14,898 --> 00:00:21,462
+Designed as a calm, high-contrast instrument with Atkinson Hyperlegible type, HoldTheFloor keeps Deaf autonomy first.
 
 5
-00:00:39,681 --> 00:00:45,755
-Judges can test everything immediately in demo mode, or switch to live Sign-Speak API keys.
+00:00:21,462 --> 00:00:25,109
+It supports everyday meetings, not medical or legal interpreting.
 
 6
-00:00:45,755 --> 00:00:49,824
-Here is a four-speaker release sync with two parallel threads.
+00:00:25,109 --> 00:00:28,812
+Judges can test immediately in demo mode or connect live API keys.
 
 7
-00:00:49,824 --> 00:01:01,507
-When Maya addresses Alex after the room changes from two oh four to three twelve and the deadline shifts to Friday at two PM, a pulsing amber For You banner triggers immediately.
+00:00:28,812 --> 00:00:32,063
+Here is a four-speaker sync with two parallel threads.
 
 8
-00:01:01,507 --> 00:01:14,239
-Pressing Space opens a one-glance briefing: headline, direct question, parallel threads, exact changed facts preserved verbatim, and a Plain-English script ready for a Sign-Speak signing avatar.
+00:00:32,063 --> 00:00:39,287
+When Maya asks Alex a question after the room changes to 312 and deadline moves to Friday 2 PM, a For You banner pulses.
 
 9
-00:01:14,239 --> 00:01:21,342
-On the right, Hold the Floor enforces human-in-the-loop autonomy: the machine never speaks for you unchecked.
+00:00:39,287 --> 00:00:44,886
+Pressing Space returns a one-glance briefing, exact facts, and a Plain-English avatar script.
 
 10
-00:01:21,342 --> 00:01:30,008
-When IRIS 5 returns a modest confidence score like zero point five six, the badge warns you plainly so you can edit your words first.
+00:00:44,886 --> 00:00:47,527
+Hold the Floor never speaks for a signer unchecked.
 
 11
-00:01:30,008 --> 00:01:40,173
-Per-segment Accurate and Fix Error controls post corrections directly to Sign-Speak's feedback endpoint so recognition keeps improving from real user fixes.
+00:00:47,527 --> 00:00:51,930
+When confidence is modest like zero point five six, the badge prompts careful review.
 
 12
-00:01:40,173 --> 00:01:51,338
-Only after you approve your draft does HoldTheFloor open a full-screen, high-contrast room card and optionally speak your confirmed words through Sign-Speak text-to-speech.
+00:00:51,930 --> 00:00:57,264
+Per-segment Accurate and Fix Error buttons send corrections straight to Sign-Speak's feedback endpoint.
 
 13
-00:01:51,338 --> 00:01:56,855
-You can also choose Silent Display anytime, keeping full control over your own voice.
+00:00:57,264 --> 00:01:07,338
+Only after you approve your draft does HoldTheFloor open a full-screen, high-contrast room card and optionally speak your words with Sign-Speak text-to-speech, or stay silent anytime.
 
 14
-00:01:56,855 --> 00:02:20,460
-Under the hood, the server proxies the full Sign-Speak API v1 contract without exposing keys to the browser: WebRTC streaming with iris dot five glance, view, or gaze, continuous captions, gaze-filtered Sign Activity Detection, transparent RGB-plus-alpha avatar compositing, and REST video upload with downloadable SRT captions.
+00:01:07,338 --> 00:01:12,030
+Here is our live Sign-Speak round-trip playing a real s-l-g 3 avatar clip.
 
 15
-00:02:20,460 --> 00:02:29,510
-HoldTheFloor runs with zero external installs, eleven passing unit tests, and verified Sign-Speak API v1 model and avatar contracts.
+00:01:12,030 --> 00:01:16,976
+We generated Room 312 for Friday at 2 PM, then fed it back into IRIS 5 Glance.
 
 16
-00:02:29,510 --> 00:02:37,257
-Keys stay strictly server-side, and live Sign-Speak billing activates as soon as the account credits are applied.
+00:01:16,976 --> 00:01:28,452
+At zero point nine six confidence, it returned the volunteers instead of Room 312 ,  proving why HoldTheFloor always asks you to confirm and submit a real feedback correction first.
 
 17
-00:02:37,257 --> 00:02:42,810
-Thank you for watching ,  hold the floor, and never hear it doesn't matter again.
+00:01:28,452 --> 00:01:43,632
+The server proxies the full v1 API securely: WebRTC with continuous captions, gaze-filtered Sign Activity Detection, transparent RGB-plus-alpha avatar compositing, REST clip uploads with SRT export, and eleven passing unit tests.
+
+18
+00:01:43,632 --> 00:01:46,350
+Thank you for watching ,  hold the floor.

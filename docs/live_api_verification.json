@@ -1,0 +1,119 @@
+{
+  "verified_at_utc": "2026-12-26T05:48:50Z",
+  "base_url": "https://api.sign-speak.com/v1",
+  "steps": {
+    "realtime_client_secret": {
+      "http_status": 201,
+      "id": "cs_0e6d8a1a7f0a43338ac195a6d1d79bfe",
+      "beta_headers": {
+        "Sign-Speak-Beta": "slr-continuous, sign-activity-detection"
+      },
+      "modalities": [
+        "slr",
+        "asr",
+        "slg"
+      ],
+      "slr_model": "iris.5.glance",
+      "interim_model": "iris.5.glimpse",
+      "slg_background": "transparent",
+      "ice_servers_count": 2
+    },
+    "sign_generation": {
+      "http_status": 202,
+      "id": "slggen_d2dd3fce50604f879de3028d7b7a3de2",
+      "model": "slg.3.md",
+      "status": "completed",
+      "elapsed_s": 9.19,
+      "input_text": "Hold on a second. Can we confirm Room 312 for Friday at 2 PM? Thank you.",
+      "raw_bytes": 10637126,
+      "web_optimized_bytes": 172410,
+      "duration_s": 4.975
+    },
+    "sign_translation": {
+      "http_status": 200,
+      "id": "slrtx_12f704d9f8424d959fefe407954f4b7e",
+      "model": "iris.5.glance",
+      "status": "completed",
+      "elapsed_s": 1.73,
+      "text": "Hold on a second. Can we confirm the volunteers for Friday at 2 PM?",
+      "confidence": 0.959178111460213,
+      "segments": [
+        {
+          "end": 1.067,
+          "id": "seg_89b59678c91b4f1187d643f98b63f3bd",
+          "start": 0.3,
+          "text": "Hold on a second."
+        },
+        {
+          "end": 4.533,
+          "id": "seg_02c1590ba37e461e921e2235ec9ca29c",
+          "start": 1.233,
+          "text": "Can we confirm the volunteers for Friday at 2 PM?"
+        }
+      ],
+      "srt_downloaded_bytes": 134,
+      "usage": {
+        "input_seconds": 5.0
+      }
+    },
+    "feedback": {
+      "http_status": 201,
+      "segment_id": "seg_89b59678c91b4f1187d643f98b63f3bd",
+      "rating": "good"
+    },
+    "tts_speech": {
+      "http_status": 200,
+      "bytes": 26928,
+      "content_type": "audio/mpeg"
+    },
+    "usage_after": {
+      "http_status": 200,
+      "body": {
+        "data": [
+          {
+            "api_key": null,
+            "credits": 0.175,
+            "end_time": 1798243200,
+            "input_seconds": 9.975,
+            "line": null,
+            "modality": null,
+            "model": null,
+            "requests": 2,
+            "reviewed_seconds": 0.0,
+            "start_time": 1798156800
+          },
+          {
+            "api_key": null,
+            "credits": 0.009,
+            "end_time": 1798329600,
+            "input_seconds": 4.488,
+            "line": null,
+            "modality": null,
+            "model": null,
+            "requests": 1,
+            "reviewed_seconds": 0.0,
+            "start_time": 1798243200
+          }
+        ],
+        "object": "usage_report",
+        "quota": {
+          "input_seconds": {
+            "limit_seconds": 36000.0,
+            "used_seconds": 14.463
+          },
+          "period": "rolling_30d",
+          "reviewed_seconds": {
+            "limit_seconds": null,
+            "used_seconds": 0.0
+          }
+        }
+      }
+    },
+    "feedback_correction": {
+      "http_status": 201,
+      "segment_id": "seg_02c1590ba37e461e921e2235ec9ca29c",
+      "rating": "bad",
+      "correction": "Can we confirm Room 312 for Friday at 2 PM?"
+    }
+  }
+}

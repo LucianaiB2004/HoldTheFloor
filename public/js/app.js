@@ -602,7 +602,13 @@ async function generateAvatarRecap() {
   }
 
   if (!isSignSpeakReady()) {
-    statusEl.textContent = "Demo mode: Sign-Speak API key required to render real slg.3.md avatar video. Script above is Plain-English ready.";
+    const video = $("avatar-video");
+    video.src = "./samples/recap_avatar.mp4";
+    video.hidden = false;
+    $("avatar-canvas").hidden = true;
+    $("avatar-media-slot").hidden = false;
+    statusEl.textContent = "Showing pre-rendered Sign-Speak slg.3.md sample clip (4.98s). Add an API key in Settings to generate live custom scripts.";
+    video.play().catch(() => {});
     return;
   }
 
